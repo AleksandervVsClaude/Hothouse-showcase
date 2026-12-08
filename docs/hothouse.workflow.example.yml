@@ -1,0 +1,95 @@
+name: Hothouse - varmestyring
+
+on:
+  schedule:
+    - cron: "37 */2 * * *"   # reserve - den faste takt kommer fra Google Apps Script (hothouse_trigger.gs)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Tør kørsel (vis beslutning, ændr intet)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write            # så loggen i data/ kan gemmes tilbage i repository'et
+
+concurrency:
+  group: hothouse
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Hent koden
+        uses: actions/checkout@v5
+
+      - name: Opsæt Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Kør tests
+        run: python -m unittest -v
+
+      - name: Saml data (indetemp., udetemp., varmepumpe-ændringer)
+        continue-on-error: true
+        env:
+          SENSIBO_API_KEY: ${{ secrets.SENSIBO_API_KEY }}
+        run: python collect.py
+
+      - name: Hent elpriser (CostCutter)
+        continue-on-error: true
+        run: python prices.py
+
+      - name: Nettarif
+        continue-on-error: true
+        run: python tariffs.py
+
+      - name: Eloverblik (forbrug)
+        continue-on-error: true
+        env:
+          ELOVERBLIK_TOKEN: ${{ secrets.ELOVERBLIK_TOKEN }}
+        run: python eloverblik.py
+
+      - name: CostCutter (skygge)
+        continue-on-error: true
+        run: python costcutter.py
+
+      - name: Besparelsesrapport
+        continue-on-error: true
+        run: python savings.py
+
+      - name: Opvarmningsmodel (rapport)
+        continue-on-error: true
+        run: python heatmodel.py
+
+      - name: Tegn graf
+        continue-on-error: true
+        run: python chart.py
+
+      - name: Tegn isoleringsgraf
+        continue-on-error: true
+        run: python cooling.py
+
+      - name: Kør varmestyring
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          SENSIBO_API_KEY: ${{ secrets.SENSIBO_API_KEY }}
+          CALENDAR_ICS_URL: ${{ secrets.CALENDAR_ICS_URL }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+        run: python hothouse.py
+
+      - name: Gem log og tilstand
+        if: always()
+        run: |
+          if [ -d data ] && [ -n "$(git status --porcelain data README.md)" ]; then
+            git config user.name "hothouse-bot"
+            git config user.email "hothouse-bot@users.noreply.github.com"
+            git add data README.md
+            git commit -m "Log $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
