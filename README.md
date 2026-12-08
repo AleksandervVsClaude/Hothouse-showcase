@@ -27,7 +27,8 @@ Feriepartner-mails ──► Apps Script ──► Google Kalender ──► hot
 
 Den faste takt kommer fra **Google Apps Script**, ikke fra GitHubs egen tidsplan (som kom op til 3 timer for sent):
 `hothouse_trigger.gs` starter GitHub Actions-workflowet hver time via GitHub API'et (`workflow_dispatch`). GitHubs egen
-`schedule` er kun en reserve, og samtidige kørsler står i kø efter hinanden.
+`schedule` er kun en reserve, og samtidige kørsler står i kø efter hinanden. Alle Python-scripts kører som trin i
+GitHub Actions-workflowet; Apps Script bestemmer kun, *hvornår* det starter.
 
 | Fil | Rolle |
 |---|---|
@@ -36,7 +37,7 @@ Den faste takt kommer fra **Google Apps Script**, ikke fra GitHubs egen tidsplan
 | `hothouse.py` | Startes af Apps Script. Styringen: bookinger → fase (opvarmning / udlejet / tomt / slukket) → indstilling af pumpen. Advarsler kun når noget er galt |
 | `collect.py`, `heatmodel.py`, `cooling.py` | Data fra Sensibo og vejret; model for hvor hurtigt huset varmes op og afkøles (Newtons afkølingslov) |
 | `prices.py`, `tariffs.py`, `eloverblik.py` | Spotpris, nettarif og målt timeforbrug |
-| `costcutter.py` | Kaldes af `hothouse.py`: vælger det billigste starttidspunkt for opvarmningen og slukker grundvarmen ved høje priser (se CostCutter) |
+| `costcutter.py` | Kaldes af `hothouse.py` (og kører som eget rapporttrin i workflowet): vælger det billigste starttidspunkt for opvarmningen og slukker grundvarmen ved høje priser (se CostCutter) |
 | `savings.py`, `chart.py` | Besparelsesrapport og grafer |
 | `docs/hothouse.workflow.example.yml` | Eksempel på workflowet (startes af `workflow_dispatch` fra Apps Script, `schedule` som reserve) |
 
