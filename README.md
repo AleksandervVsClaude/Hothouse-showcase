@@ -1,6 +1,6 @@
 # Hothouse
 
-**Automatic heating control for a holiday rental house, cut to the electricity price.**
+**Automatic heating control for a holiday rental house, reaction on bookings and electricity prices.**
 Python (standard library only), GitHub Actions and Google Apps Script. Built together with Claude as a way to learn
 by doing. *(English summary below; the code comments and documentation are in Danish.)*
 
