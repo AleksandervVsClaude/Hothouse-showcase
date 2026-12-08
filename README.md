@@ -25,16 +25,37 @@ Feriepartner-mails ──► Apps Script ──► Google Kalender ──► hot
                               Energi Data Service (spotpris, nettarif)  ·  Eloverblik (forbrug)
 ```
 
+Den faste takt kommer fra **Google Apps Script**, ikke fra GitHubs egen tidsplan (som kom op til 3 timer for sent):
+`hothouse_trigger.gs` starter GitHub Actions-workflowet hver time via GitHub API'et (`workflow_dispatch`). GitHubs egen
+`schedule` er kun en reserve, og samtidige kørsler står i kø efter hinanden.
+
 | Fil | Rolle |
 |---|---|
 | `feriepartner_til_kalender.gs` | Apps Script: læser bookingmails og PDF-oversigter og lægger dem i en kalender; logger pumpens opvarmningsperioder |
 | `hothouse_trigger.gs` | Apps Script: fast taktgiver hver time (GitHubs egen tidsplan kom op til 3 timer for sent) og mail-postkasse til advarsler |
-| `hothouse.py` | Styringen: bookinger → fase (opvarmning / udlejet / tomt / slukket) → indstilling af pumpen. Advarsler kun når noget er galt |
+| `hothouse.py` | Startes af Apps Script. Styringen: bookinger → fase (opvarmning / udlejet / tomt / slukket) → indstilling af pumpen. Advarsler kun når noget er galt |
 | `collect.py`, `heatmodel.py`, `cooling.py` | Data fra Sensibo og vejret; model for hvor hurtigt huset varmes op og afkøles (Newtons afkølingslov) |
 | `prices.py`, `tariffs.py`, `eloverblik.py` | Spotpris, nettarif og målt timeforbrug |
-| `costcutter.py` | Vælger det billigste starttidspunkt for opvarmningen og slukker grundvarmen ved høje priser |
+| `costcutter.py` | Kaldes af `hothouse.py`: vælger det billigste starttidspunkt for opvarmningen og slukker grundvarmen ved høje priser (se CostCutter) |
 | `savings.py`, `chart.py` | Besparelsesrapport og grafer |
-| `docs/hothouse.workflow.example.yml` | Eksempel på GitHub Actions-workflowet |
+| `docs/hothouse.workflow.example.yml` | Eksempel på workflowet (startes af `workflow_dispatch` fra Apps Script, `schedule` som reserve) |
+
+## CostCutter
+
+`costcutter.py` bruges af `hothouse.py` ved hver kørsel (hver time, startet af Apps Script). Den styrer to ting og kan
+slås fra med miljøvariablen `COSTCUTTER=off`:
+
+1. **Billigste starttidspunkt for opvarmning.** Fra 24 timer før ankomst vælger den det billigste starttidspunkt, hvor huset
+   stadig er klar mindst `MARGIN_H` (2 t) før ankomst. Opvarmningstiden er målt og skaleres efter husets temperatur.
+   `DELAY_H` (2 t) er luft til forsinkede kørsler; med Apps Script som taktgiver kommer kørslerne ca. hver time,
+   så den luft er rigelig. Planen fryses, når opvarmningen er startet. Mangler priser eller målinger, bruges reglen
+   "start 24 timer før".
+2. **Prisstop.** Uden booking inden for 30 timer slukkes grundvarmen, når timeprisen er mindst 1,5 x 14-dages-gennemsnittet og
+   huset er mindst 17 °C. Den tændes igen under 1,25 x gennemsnittet (hysterese) eller hvis huset kommer under 16,5 °C.
+
+**Under udlejning styrer Hothouse ikke varmepumpen.** Fra ankomst til afrejse sendes ingen kommandoer; der kommer kun besked,
+hvis forbindelsen til Sensibo er tabt. Prisen pr. kWh er (spot + elselskabets tillæg + nettarif + system-/transmissionstarif
++ elafgift) x moms; forbruget måles via Eloverblik. Besparelserne i rapporten er estimater og er mærket som sådan.
 
 ## Designvalg, jeg er stolt af
 

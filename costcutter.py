@@ -11,7 +11,7 @@ Model (bevidst enkel og gennemsigtig):
      Eloverblik, når tokenet er på plads.)
   3. Pris pr. kWh = (spot + Andel-tillæg + nettarif C + elafgift) * moms.
   4. Sikkerhed: opvarmningen skal være færdig mindst MARGIN_H før ankomst, og vi regner
-     med at GitHubs planlagte kørsel kan komme op til DELAY_H for sent.
+     med at kørslen (startet hver time af Google Apps Script) kan komme op til DELAY_H for sent.
 
 Sammenligner "som i dag" (start 24 t før ankomst) med billigste lovlige starttidspunkt.
 """
@@ -34,7 +34,7 @@ MOMS = 1.25
 P_BOOST = 1.5             # kW el under boost  (MÅLT 1/12: 1,4-1,7 kW i 6,7 t, Eloverblik)
 P_HOLD = 0.9              # kW el når 22 °C holdes (MÅLT: kun én time, 0,98 kWh) - opdateres med flere data
 MARGIN_H = 2.0            # færdig så mange timer før ankomst
-DELAY_H = 2.0             # forsinkelse i GitHubs tidsplan
+DELAY_H = 2.0             # luft til forsinkelse af kørslerne (Apps Script-takten er ca. 1 t)
 BASELINE_LEAD_H = 24.0    # nuværende regel: start 24 t før ankomst
 
 
