@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" font-family="system-ui,sans-serif" font-size="12">
+<style>
+  .bg{fill:#fff}.ax{fill:#6b6b6b}.ink{fill:#1f1f1f}.grid{stroke:#e6e6e6}.a{fill:#257de0}.s{fill:#f47230}
+  @media (prefers-color-scheme: dark){.bg{fill:#191919}.ax{fill:#a3a3a3}.ink{fill:#ededed}.grid{stroke:#333}.a{fill:#338ced}.s{fill:#e76624}}
+</style>
+<rect class="bg" width="900" height="340" rx="8"/>
+<text class="ink" x="24" y="24" font-size="14" font-weight="600">Elpris pr. dag: faktisk og estimeret besparelse (kr inkl. moms)</text>
+<line class="grid" x1="52" x2="880" y1="300.0" y2="300.0"/><text class="ax" x="46" y="304.0" text-anchor="end">0</text>
+<line class="grid" x1="52" x2="880" y1="268.0" y2="268.0"/><text class="ax" x="46" y="272.0" text-anchor="end">10</text>
+<line class="grid" x1="52" x2="880" y1="236.0" y2="236.0"/><text class="ax" x="46" y="240.0" text-anchor="end">20</text>
+<line class="grid" x1="52" x2="880" y1="204.0" y2="204.0"/><text class="ax" x="46" y="208.0" text-anchor="end">30</text>
+<line class="grid" x1="52" x2="880" y1="172.0" y2="172.0"/><text class="ax" x="46" y="176.0" text-anchor="end">40</text>
+<line class="grid" x1="52" x2="880" y1="140.0" y2="140.0"/><text class="ax" x="46" y="144.0" text-anchor="end">50</text>
+<line class="grid" x1="52" x2="880" y1="108.0" y2="108.0"/><text class="ax" x="46" y="112.0" text-anchor="end">60</text>
+<line class="grid" x1="52" x2="880" y1="76.0" y2="76.0"/><text class="ax" x="46" y="80.0" text-anchor="end">70</text>
+<line class="grid" x1="52" x2="880" y1="44.0" y2="44.0"/><text class="ax" x="46" y="48.0" text-anchor="end">80</text>
+<rect class="a" x="58.5" y="103.7" width="30.5" height="196.3" rx="2"><title>2027-01-01: faktisk 61 kr</title></rect>
+<text class="ax" x="73.8" y="322" text-anchor="middle">01/01</text>
+<rect class="a" x="102.1" y="111.4" width="30.5" height="188.6" rx="2"><title>2027-01-02: faktisk 59 kr</title></rect>
+<rect class="a" x="145.7" y="134.4" width="30.5" height="165.6" rx="2"><title>2027-01-03: faktisk 52 kr</title></rect>
+<text class="ax" x="160.9" y="322" text-anchor="middle">03/01</text>
+<rect class="a" x="189.3" y="211.1" width="30.5" height="88.9" rx="2"><title>2027-01-04: faktisk 28 kr</title></rect>
+<rect class="s" x="189.3" y="150.1" width="30.5" height="61.0" rx="2"><title>2027-01-04: sparet ca. 19 kr (prisstop 19, timing 0)</title></rect>
+<rect class="a" x="232.9" y="168.5" width="30.5" height="131.5" rx="2"><title>2027-01-05: faktisk 41 kr</title></rect>
+<rect class="s" x="232.9" y="160.8" width="30.5" height="7.7" rx="2"><title>2027-01-05: sparet ca. 2 kr (prisstop 2, timing 0)</title></rect>
+<text class="ax" x="248.1" y="322" text-anchor="middle">05/01</text>
+<rect class="a" x="276.4" y="150.8" width="30.5" height="149.2" rx="2"><title>2027-01-06: faktisk 47 kr</title></rect>
+<rect class="a" x="320.0" y="124.1" width="30.5" height="175.9" rx="2"><title>2027-01-07: faktisk 55 kr</title></rect>
+<text class="ax" x="335.3" y="322" text-anchor="middle">07/01</text>
+<rect class="a" x="363.6" y="110.0" width="30.5" height="190.0" rx="2"><title>2027-01-08: faktisk 59 kr</title></rect>
+<rect class="a" x="407.2" y="123.9" width="30.5" height="176.1" rx="2"><title>2027-01-09: faktisk 55 kr</title></rect>
+<text class="ax" x="422.4" y="322" text-anchor="middle">09/01</text>
+<rect class="a" x="450.7" y="126.6" width="30.5" height="173.4" rx="2"><title>2027-01-10: faktisk 54 kr</title></rect>
+<rect class="s" x="450.7" y="72.2" width="30.5" height="54.4" rx="2"><title>2027-01-10: sparet ca. 17 kr (prisstop 0, timing 17)</title></rect>
+<rect class="a" x="494.3" y="151.1" width="30.5" height="148.9" rx="2"><title>2027-01-11: faktisk 47 kr</title></rect>
+<text class="ax" x="509.6" y="322" text-anchor="middle">11/01</text>
+<rect class="a" x="537.9" y="134.5" width="30.5" height="165.5" rx="2"><title>2027-01-12: faktisk 52 kr</title></rect>
+<rect class="a" x="581.5" y="100.1" width="30.5" height="199.9" rx="2"><title>2027-01-13: faktisk 62 kr</title></rect>
+<text class="ax" x="596.7" y="322" text-anchor="middle">13/01</text>
+<rect class="a" x="625.1" y="75.6" width="30.5" height="224.4" rx="2"><title>2027-01-14: faktisk 70 kr</title></rect>
+<rect class="a" x="668.6" y="115.2" width="30.5" height="184.8" rx="2"><title>2027-01-15: faktisk 58 kr</title></rect>
+<text class="ax" x="683.9" y="322" text-anchor="middle">15/01</text>
+<rect class="a" x="712.2" y="133.5" width="30.5" height="166.5" rx="2"><title>2027-01-16: faktisk 52 kr</title></rect>
+<rect class="a" x="755.8" y="157.9" width="30.5" height="142.1" rx="2"><title>2027-01-17: faktisk 44 kr</title></rect>
+<text class="ax" x="771.1" y="322" text-anchor="middle">17/01</text>
+<rect class="a" x="799.4" y="169.6" width="30.5" height="130.4" rx="2"><title>2027-01-18: faktisk 41 kr</title></rect>
+<rect class="s" x="799.4" y="128.0" width="30.5" height="41.6" rx="2"><title>2027-01-18: sparet ca. 13 kr (prisstop 13, timing 0)</title></rect>
+<rect class="a" x="843.0" y="224.7" width="30.5" height="75.3" rx="2"><title>2027-01-19: faktisk 24 kr</title></rect>
+<rect class="s" x="843.0" y="164.5" width="30.5" height="60.2" rx="2"><title>2027-01-19: sparet ca. 19 kr (prisstop 19, timing 0)</title></rect>
+<text class="ax" x="858.2" y="322" text-anchor="middle">19/01</text>
+<rect class="a" x="52" y="34" width="10" height="10"/><text class="ink" x="68" y="43">Faktisk pris (Eloverblik)</text>
+<rect class="s" x="242" y="34" width="10" height="10"/><text class="ink" x="258" y="43">Estimeret besparelse (ville være betalt uden CostCutter)</text>
+</svg>

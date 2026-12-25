@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 670" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<title>Hothouse: sådan hænger løsningen sammen</title>
+<style>
+:root{--bg:#fff;--ink:#1f1f1f;--sub:#5f5f5f;--in:#e8f1fd;--inl:#257de0;--core:#fff4ec;--corel:#f47230;--out:#e9f6ef;--outl:#2a9d5c;--rule:#fff;--line:#8a8a8a}
+@media (prefers-color-scheme: dark){:root{--bg:#191919;--ink:#ededed;--sub:#a8a8a8;--in:#1b2a3d;--inl:#5aa2f0;--core:#33241a;--corel:#f08a52;--out:#1a2e23;--outl:#52c284;--rule:#262626;--line:#8a8a8a}}
+.bg{fill:var(--bg)}.t{fill:var(--ink);font-size:14px;font-weight:600}.s{fill:var(--sub);font-size:12px}
+.h{fill:var(--ink);font-size:12px;font-weight:600;letter-spacing:.06em}
+.in{fill:var(--in);stroke:var(--inl);stroke-width:1.5}.core{fill:var(--core);stroke:var(--corel);stroke-width:2}
+.out{fill:var(--out);stroke:var(--outl);stroke-width:1.5}.rule{fill:var(--rule);stroke:var(--corel);stroke-width:1.2}
+.a{stroke:var(--line);stroke-width:1.8;fill:none;marker-end:url(#m)}
+</style>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--line)"/></marker></defs>
+<rect class="bg" width="1040" height="670" rx="12"/>
+<text class="t" x="30" y="34" style="font-size:18px">Hothouse – sådan hænger løsningen sammen</text>
+<text class="h" x="30" y="70">DATA IND</text><text class="h" x="400" y="70">HOTHOUSE (GITHUB ACTIONS, HVER TIME)</text><text class="h" x="730" y="70">RESULTAT</text>
+<rect class="in" x="30" y="84" width="300" height="80" rx="10"/><text class="t" x="44" y="108">Feriepartner-bookinger</text><text class="s" x="44" y="128">Mail → Apps Script → Google Kalender</text><text class="s" x="44" y="144">Ankomst og afrejse</text>
+<rect class="in" x="30" y="184" width="300" height="80" rx="10"/><text class="t" x="44" y="208">Eloverblik</text><text class="s" x="44" y="228">Faktisk elforbrug pr. time</text><text class="s" x="44" y="244">1–2 dages forsinkelse</text>
+<rect class="in" x="30" y="284" width="300" height="80" rx="10"/><text class="t" x="44" y="308">Energi Data Service</text><text class="s" x="44" y="328">Spotpris (DK2) og Radius</text><text class="s" x="44" y="344">nettarif, time for time</text>
+<rect class="in" x="30" y="384" width="300" height="80" rx="10"/><text class="t" x="44" y="408">Min elaftale</text><text class="s" x="44" y="428">Tillæg 0,1463 kr/kWh</text><text class="s" x="44" y="444">Afgifter og moms</text>
+<rect class="in" x="30" y="484" width="300" height="80" rx="10"/><text class="t" x="44" y="508">Sensibo</text><text class="s" x="44" y="528">Inde: Sensibo-enhed</text><text class="s" x="44" y="544">Ude: varmepumpens udedel</text>
+<rect class="core" x="400" y="84" width="260" height="500" rx="14"/>
+<text class="t" x="420" y="116" style="font-size:16px">Hothouse (Python)</text>
+<text class="s" x="420" y="136">Styres af Google Apps Script, der starter</text><text class="s" x="420" y="152">kørslen hver time</text>
+<rect class="rule" x="420" y="172" width="220" height="70" rx="10"/><text class="t" x="434" y="196">Bookinger og faser</text><text class="s" x="434" y="216">tomt · opvarmning · udlejet</text><text class="s" x="434" y="232">Under udlejning: kun overvågning</text>
+<rect class="rule" x="420" y="258" width="220" height="64" rx="10"/><text class="t" x="434" y="282">Grundvarme: 16 °C</text><text class="s" x="434" y="302">Når huset står tomt</text>
+<rect class="rule" x="420" y="336" width="220" height="70" rx="10"/><text class="t" x="434" y="360">CostCutter</text><text class="s" x="434" y="380">Billigste starttid før ankomst</text><text class="s" x="434" y="396">(huset 22 °C ved ankomst)</text>
+<rect class="rule" x="420" y="416" width="220" height="70" rx="10"/><text class="t" x="434" y="440">Spidslast- og prisstop</text><text class="s" x="434" y="460">Pumpen slukkes i dyre timer</text><text class="s" x="434" y="476">uden booking på vej</text>
+<rect class="rule" x="420" y="496" width="220" height="70" rx="10"/><text class="t" x="434" y="520">Pris pr. kWh</text><text class="s" x="434" y="540">(spot + tillæg + nettarif +</text><text class="s" x="434" y="556">afgifter) × moms</text>
+<rect class="out" x="730" y="84" width="280" height="80" rx="10"/><text class="t" x="744" y="108">Varmepumpen (via Sensibo)</text><text class="s" x="744" y="128">Tænd, sluk og sæt temperatur</text><text class="s" x="744" y="144">Ingen styring under udlejning</text>
+<rect class="out" x="730" y="224" width="280" height="80" rx="10"/><text class="t" x="744" y="248">Grafer og besparelser</text><text class="s" x="744" y="268">Temperatur, elpris, døgnudgift</text><text class="s" x="744" y="284">Månedlig besparelsesrapport</text>
+<rect class="out" x="730" y="364" width="280" height="80" rx="10"/><text class="t" x="744" y="388">Advarsler</text><text class="s" x="744" y="408">Mail via Apps Script, hvis</text><text class="s" x="744" y="424">forbindelsen til Sensibo mistes</text>
+<path class="a" d="M330 124 H398"/>
+<path class="a" d="M330 224 H398"/>
+<path class="a" d="M330 324 H398"/>
+<path class="a" d="M330 424 H398"/>
+<path class="a" d="M330 524 H398"/>
+
+
+
+<path class="a" d="M660 124 H728"/><path class="a" d="M660 264 H728"/><path class="a" d="M660 404 H728"/><text class="s" x="30" y="630">Det hele kører uden server: GitHub Actions og Google Apps Script, kun Python-standardbibliotek. Data gemmes i repoet.</text>
+<text class="s" x="30" y="650">Nøgler og adgangskoder ligger kun som GitHub-secrets og Apps Script-egenskaber.</text></svg>

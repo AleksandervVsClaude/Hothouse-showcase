@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12">
+<style>
+  .bg{fill:#ffffff}.grid{stroke:#e6e6e6}.ax{fill:#6b6b6b}.ink{fill:#1f1f1f}
+  .inde{stroke:#257de0}.ude{stroke:#f47230}.fit{stroke:#8a8a8a}.bar{fill:#257de0}
+  .dinde{fill:#257de0}.dude{fill:#f47230}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#191919}.grid{stroke:#333333}.ax{fill:#a3a3a3}.ink{fill:#ededed}
+    .inde{stroke:#338ced}.ude{stroke:#e76624}.fit{stroke:#8f8f8f}.bar{fill:#338ced}
+    .dinde{fill:#338ced}.dude{fill:#e76624}
+  }
+</style>
+<rect class="bg" width="900" height="380" rx="8"/>
+<text class="ink" x="24" y="24" font-size="14" font-weight="600">Husets isoleringsevne: afkøling med varmepumpen slukket</text>
+<line class="grid" x1="48" x2="518" y1="320.0" y2="320.0"/>
+<text class="ax" x="40" y="324.0" text-anchor="end">-5 °C</text>
+<line class="grid" x1="48" x2="518" y1="266.0" y2="266.0"/>
+<text class="ax" x="40" y="270.0" text-anchor="end">0 °C</text>
+<line class="grid" x1="48" x2="518" y1="212.0" y2="212.0"/>
+<text class="ax" x="40" y="216.0" text-anchor="end">5 °C</text>
+<line class="grid" x1="48" x2="518" y1="158.0" y2="158.0"/>
+<text class="ax" x="40" y="162.0" text-anchor="end">10 °C</text>
+<line class="grid" x1="48" x2="518" y1="104.0" y2="104.0"/>
+<text class="ax" x="40" y="108.0" text-anchor="end">15 °C</text>
+<line class="grid" x1="48" x2="518" y1="50.0" y2="50.0"/>
+<text class="ax" x="40" y="54.0" text-anchor="end">20 °C</text>
+<text class="ax" x="48.0" y="338" text-anchor="middle">0 t</text>
+<text class="ax" x="106.8" y="338" text-anchor="middle">1 t</text>
+<text class="ax" x="165.5" y="338" text-anchor="middle">2 t</text>
+<text class="ax" x="224.2" y="338" text-anchor="middle">3 t</text>
+<text class="ax" x="283.0" y="338" text-anchor="middle">4 t</text>
+<text class="ax" x="341.8" y="338" text-anchor="middle">5 t</text>
+<text class="ax" x="400.5" y="338" text-anchor="middle">6 t</text>
+<text class="ax" x="459.2" y="338" text-anchor="middle">7 t</text>
+<text class="ax" x="518.0" y="338" text-anchor="middle">8 t</text>
+<text class="ax" x="283.0" y="356" text-anchor="middle">timer efter slukning</text>
+<path class="inde" fill="none" stroke-width="2" d="M48.0,60.8 L106.8,65.1 L165.5,67.3 L224.2,71.6 L283.0,74.8 L341.8,79.2 L400.5,82.4 L459.2,85.6"/>
+<path class="ude" fill="none" stroke-width="2" d="M48.0,206.6 L106.8,210.9 L165.5,216.3 L224.2,222.8 L283.0,230.4 L341.8,236.8 L400.5,243.3 L459.2,247.6"/>
+<path class="fit" fill="none" stroke-width="2" stroke-dasharray="4 3" d="M48.0,60.8 L106.8,64.2 L165.5,67.6 L224.2,71.2 L283.0,74.8 L341.8,78.6 L400.5,82.5 L459.2,86.6"/>
+<path class="inde" fill="none" stroke-width="2" d="M48.0,66.2 L106.8,72.7 L165.5,78.1 L224.2,83.5 L283.0,86.7 L341.8,92.1"/>
+<path class="ude" fill="none" stroke-width="2" d="M48.0,276.8 L106.8,269.2 L165.5,262.8 L224.2,256.3 L283.0,249.8 L341.8,246.6"/>
+<path class="fit" fill="none" stroke-width="2" stroke-dasharray="4 3" d="M48.0,66.2 L106.8,72.3 L165.5,77.9 L224.2,82.9 L283.0,87.5 L341.8,91.6"/>
+<path class="inde" fill="none" stroke-width="2" d="M48.0,63.0 L106.8,68.4 L165.5,72.7 L224.2,78.1 L283.0,82.4"/>
+<path class="ude" fill="none" stroke-width="2" d="M48.0,242.2 L106.8,246.6 L165.5,253.0 L224.2,259.5 L283.0,266.0"/>
+<path class="fit" fill="none" stroke-width="2" stroke-dasharray="4 3" d="M48.0,63.0 L106.8,67.8 L165.5,72.5 L224.2,77.4 L283.0,82.3"/>
+<line class="inde" x1="56" x2="74" y1="42" y2="42" stroke-width="2"/>
+<text class="ink" x="80" y="46">Indetemperatur (målt)</text>
+<line class="fit" x1="236.6" x2="254.6" y1="42" y2="42" stroke-width="2" stroke-dasharray="4 3"/>
+<text class="ink" x="260.6" y="46">Model</text>
+<line class="ude" x1="311.6" x2="329.6" y1="42" y2="42" stroke-width="2"/>
+<text class="ink" x="335.6" y="46">Udetemperatur</text>
+<text class="ink" x="600" y="52" font-weight="600">Timer fra 22 °C til 18 °C uden varme</text>
+<text class="ax" x="600" y="87">ude +10 °C</text>
+<rect class="bar" x="670" y="75" width="195.0" height="16" rx="4"/>
+<text class="ink" x="871.0" y="87">26 t</text>
+<text class="ax" x="600" y="127">ude +5 °C</text>
+<rect class="bar" x="670" y="115" width="80.1" height="16" rx="4"/>
+<text class="ink" x="756.1" y="127">11 t</text>
+<text class="ax" x="600" y="167">ude +0 °C</text>
+<rect class="bar" x="670" y="155" width="51.0" height="16" rx="4"/>
+<text class="ink" x="727.0" y="167">7 t</text>
+<text class="ax" x="600" y="207">ude -5 °C</text>
+<rect class="bar" x="670" y="195" width="37.4" height="16" rx="4"/>
+<text class="ink" x="713.4" y="207">5 t</text>
+<text class="ax" x="600" y="247">ude -10 °C</text>
+<rect class="bar" x="670" y="235" width="29.6" height="16" rx="4"/>
+<text class="ink" x="705.6" y="247">4 t</text>
+<text class="ax" x="600" y="286">Tidskonstant τ = 24 timer</text>
+<text class="ax" x="600" y="304">Varmetab: 0.42 °C/time pr. 10 °C forskel inde-ude</text>
+<text class="ax" x="600" y="322">Baseret på 19 timer med pumpen slukket</text>
+</svg>
